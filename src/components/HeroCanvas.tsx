@@ -43,7 +43,7 @@ const CURSORS: CursorDef[] = [
 
 const MESSAGES = [
   "Let's grow your business online.",
-  "Decospaa: ₹28 lakh revenue from ₹10k in ads.",
+  "Decospaa: ₹28 lakh in deals from ₹8,385 of Google Ads.",
   "Dewaxify: appointment enquiries up 200%.",
   "SB Patil Group: enquiries up from 40 to 250 a month.",
   "Gixel Labs: organic enquiries up 300%.",
