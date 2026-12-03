@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return { title: `${s.name} from ${s.fromPrice}`, description: s.metaDescription };
+  return { title: s.name, description: s.metaDescription };
 }
 
 function HeroVisual({ s }: { s: Service }) {
@@ -81,10 +81,6 @@ function PlanCard({ plan, slug }: { plan: Plan; slug: string }) {
         <h3 className="text-lg font-bold">{plan.name}</h3>
         <p className={dark ? "text-on-dark" : "text-subtle"}>{plan.blurb}</p>
       </div>
-      <p className="flex items-baseline gap-2">
-        <span className="text-5xl font-extrabold leading-none tracking-[-0.045em]">{plan.price}</span>
-        <span className={dark ? "text-on-dark" : "text-subtle"}>{plan.unit}</span>
-      </p>
       <ul className="flex flex-col gap-2.5">
         {plan.features.map((f) => (
           <li key={f} className="flex items-start gap-2.5"><Check light={dark} />{f}</li>
@@ -100,7 +96,7 @@ function PlanCard({ plan, slug }: { plan: Plan; slug: string }) {
         href={`/contact?service=${slug}&plan=${encodeURIComponent(plan.name)}`}
         className={buttonClass(dark ? "primary" : "secondary", "mt-auto")}
       >
-        Choose {plan.name}
+        Get a quote for {plan.name}
       </Link>
     </div>
   );
@@ -129,16 +125,17 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             <p className="text-[clamp(26px,3vw,40px)] font-bold leading-[1.1] tracking-[-0.035em]">{s.hook}</p>
             <p className="max-w-[560px] text-[19px] text-body">{s.intro}</p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="#plans">See plans</ButtonLink>
+              <ButtonLink href={`/contact?service=${s.slug}`}>Get a quote</ButtonLink>
               <ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer" variant="secondary">Book a free call</ButtonLink>
             </div>
           </div>
           <div className="flex min-w-0 flex-[0_1_380px] flex-col gap-3.5">
             <HeroVisual s={s} />
-            <div className="flex flex-col gap-1.5 rounded-[22px] bg-ink p-[26px] text-white">
-              <span className="text-sm text-[#A9B0B8]">Starting from</span>
-              <span className="text-[44px] font-extrabold leading-none tracking-[-0.04em]">{s.fromPrice}</span>
-              <span className="text-[15px] text-on-dark">{s.fromUnit}</span>
+            <div className="flex flex-col gap-3 rounded-[22px] bg-ink p-[26px] text-white">
+              <span className="text-sm text-[#A9B0B8]">Pricing</span>
+              <span className="text-[26px] font-bold leading-tight tracking-[-0.03em]">Quoted to your goals, not a price list.</span>
+              <span className="text-[15px] text-on-dark">Tell us what you need. You get a clear scope, price and timeline within 24 hours.</span>
+              <a href={site.introCallUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-brand px-5 font-semibold text-white hover:bg-white hover:text-ink">Book a free call</a>
             </div>
           </div>
         </Container>
@@ -172,7 +169,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <section id="plans" className="scroll-mt-20 border-y border-[#EDEDED] bg-paper">
         <Container className="flex flex-col gap-10 py-16 md:py-28">
           <div className="flex flex-col items-center gap-3 text-center">
-            <h2 className="text-[clamp(34px,4.4vw,56px)] font-bold leading-[1.05] tracking-tighter">Pick a plan. We&apos;ll handle the rest.</h2>
+            <h2 className="text-[clamp(34px,4.4vw,56px)] font-bold leading-[1.05] tracking-tighter">Pick a starting point. We&apos;ll quote it.</h2>
             <p className="text-lg text-body">{s.plansNote}</p>
           </div>
           <div className="grid items-stretch gap-5 lg:grid-cols-3">
@@ -188,6 +185,10 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             </div>
           )}
           {s.plansFootnote && <p className="text-center text-body">{s.plansFootnote}</p>}
+          <div className="flex flex-wrap justify-center gap-3">
+            <ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer">Book a free call</ButtonLink>
+            <ButtonLink href={`/contact?service=${s.slug}`} variant="secondary">Contact us</ButtonLink>
+          </div>
         </Container>
       </section>
 
@@ -212,7 +213,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <Faq items={s.faqs} title={`${s.name}: questions`} />
 
       <PartnerBand />
-      <ProjectCollage title={["Ready when", "you are."]} text="Message us the plan you want. We'll reply with the next step and a clear quote." />
+      <ProjectCollage title={["Ready when", "you are."]} text="Tell us what you need. We'll reply within 24 hours with the next step and a clear quote." />
 
       <script
         type="application/ld+json"
@@ -223,12 +224,6 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             name: s.name,
             provider: { "@type": "Organization", name: "Tythas Digital" },
             areaServed: "IN",
-            offers: s.plans.map((p) => ({
-              "@type": "Offer",
-              name: p.name,
-              price: p.price.replace(/[^\d]/g, ""),
-              priceCurrency: "INR",
-            })),
           }),
         }}
       />

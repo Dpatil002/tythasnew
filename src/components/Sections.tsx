@@ -1,4 +1,5 @@
 import { ButtonLink } from "./ui";
+import { site } from "@/lib/site";
 
 export function PartnerBand() {
   return (
@@ -10,11 +11,8 @@ export function PartnerBand() {
           <span className="text-on-dark">Website, SEO, ads and AI automation from one team and one plan. You approve, we execute.</span>
         </div>
         <div className="flex flex-col items-start gap-3">
-          <span>
-            <span className="text-[40px] font-extrabold tracking-[-0.04em]">₹14,999</span>{" "}
-            <span className="text-on-dark">from, per month</span>
-          </span>
-          <ButtonLink href="/contact">Get the Growth Partner plan</ButtonLink>
+          <ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer">Book a free call</ButtonLink>
+          <ButtonLink href="/contact" variant="inverse">Contact us</ButtonLink>
         </div>
       </div>
     </section>

@@ -67,7 +67,7 @@ export const services: Service[] = [
       { title: "Tracking built in", text: "See where visitors come from and what they do." },
       { title: "Easy to update", text: "Change text and images yourself, no developer needed." },
     ],
-    plansNote: "One-time price. No hidden fees. Order on WhatsApp in a minute.",
+    plansNote: "Every website is quoted to your goals. No hidden fees.",
     plans: [
       {
         name: "Starter",
@@ -128,7 +128,7 @@ export const services: Service[] = [
       { q: "Are domain and hosting included?", a: "Not in Starter or Growth. We help you buy the right ones at actual cost." },
     ],
     metaDescription:
-      "Conversion-focused websites, Shopify stores and web apps from ₹3,999. Designed, built and launched by Tythas in Pune.",
+      "Conversion-focused websites, Shopify stores and web apps. Designed, built and launched by Tythas in Pune.",
   },
   {
     slug: "ui-ux-design",
@@ -157,7 +157,7 @@ export const services: Service[] = [
       { title: "Developer-ready handoff", text: "Organised Figma files your team can build from." },
       { title: "Mobile and desktop", text: "Every screen designed for every size." },
     ],
-    plansNote: "One-time price. Figma files are yours to keep.",
+    plansNote: "Every project is quoted to your scope. Figma files are yours to keep.",
     plans: [
       {
         name: "Landing",
@@ -217,7 +217,7 @@ export const services: Service[] = [
       { q: "How long does it take?", a: "Landing in 3 to 5 days, Product in 2 weeks, MVP in 3 to 4 weeks." },
     ],
     metaDescription:
-      "UI/UX design for websites, apps and MVPs from ₹2,999. Research-led flows, clean UI and clickable prototypes by Tythas.",
+      "UI/UX design for websites, apps and MVPs. Research-led flows, clean UI and clickable prototypes by Tythas.",
   },
   {
     slug: "seo",
@@ -245,7 +245,7 @@ export const services: Service[] = [
       { title: "Content that ranks", text: "Blog posts written for people first, search engines second." },
       { title: "AI search ready", text: "Structured so ChatGPT and Gemini can recommend you." },
     ],
-    plansNote: "Monthly plans. No lock-in. Cancel anytime.",
+    plansNote: "Monthly plans. No lock-in. Cancel anytime. Quoted after a free call.",
     plans: [
       {
         name: "Basic",
@@ -302,7 +302,7 @@ export const services: Service[] = [
       { q: "Do I need a new website first?", a: "Usually not. If your site is holding you back, our audit will say so." },
     ],
     metaDescription:
-      "Monthly SEO and AI search optimisation from ₹2,999. Rank on Google and get recommended by AI with Tythas.",
+      "Monthly SEO and AI search optimisation. Rank on Google and get recommended by AI with Tythas.",
   },
   {
     slug: "google-ads",
@@ -331,7 +331,7 @@ export const services: Service[] = [
       { title: "Waste cut weekly", text: "We block searches that spend money and bring nothing." },
       { title: "Reports in plain words", text: "Leads, cost and what we'll do next. No jargon." },
     ],
-    plansNote: "Monthly management fee. No lock-in. Cancel anytime.",
+    plansNote: "Monthly management. No lock-in. Cancel anytime. Quoted after a free call.",
     plans: [
       {
         name: "Basic",
@@ -375,7 +375,7 @@ export const services: Service[] = [
         ],
       },
     ],
-    plansFootnote: "Ad spend is paid directly to Google and is not included in the plan price.",
+    plansFootnote: "Ad spend is paid directly to Google and is not included in our fee.",
     steps: [
       { title: "Tell us your goal", text: "Leads, calls or sales, and your monthly budget." },
       { title: "Campaign plan", text: "Keywords, ads and budget split, laid out clearly.", approve: true },
@@ -388,7 +388,7 @@ export const services: Service[] = [
       { q: "Who owns the ad account?", a: "You do. We work inside your account, so all data stays yours." },
     ],
     metaDescription:
-      "Google Ads management from ₹1,999/month. Search, display and shopping campaigns tuned for leads by Tythas.",
+      "Google Ads management. Search, display and shopping campaigns tuned for leads by Tythas.",
   },
   {
     slug: "meta-ads",
@@ -417,7 +417,7 @@ export const services: Service[] = [
       { title: "A/B testing", text: "We test creatives and audiences to find what works." },
       { title: "Clear reports", text: "Leads, cost per lead and next steps, in plain words." },
     ],
-    plansNote: "Monthly management fee. No lock-in. Cancel anytime.",
+    plansNote: "Monthly management. No lock-in. Cancel anytime. Quoted after a free call.",
     plans: [
       {
         name: "Basic",
@@ -459,7 +459,7 @@ export const services: Service[] = [
         ],
       },
     ],
-    plansFootnote: "Ad spend is paid directly to Meta and is not included in the plan price.",
+    plansFootnote: "Ad spend is paid directly to Meta and is not included in our fee.",
     steps: [
       { title: "Tell us your goal", text: "Leads, sales or bookings, and your monthly budget." },
       { title: "Campaign plan", text: "Audiences, creatives and budget split, laid out clearly.", approve: true },
@@ -472,7 +472,7 @@ export const services: Service[] = [
       { q: "Who owns the ad account?", a: "You do. We work inside your Meta Business account, so all data stays yours." },
     ],
     metaDescription:
-      "Facebook and Instagram ads management from ₹1,999/month. Targeting, creatives and retargeting that bring leads. By Tythas.",
+      "Facebook and Instagram ads management. Targeting, creatives and retargeting that bring leads. By Tythas.",
   },
   {
     slug: "conversion-optimisation",
@@ -554,7 +554,7 @@ export const services: Service[] = [
       { q: "Can you work on my existing site?", a: "Yes. We work on WordPress, Shopify, Webflow and custom-coded sites." },
     ],
     metaDescription:
-      "Conversion rate optimisation from ₹2,999. Audits, landing page fixes and A/B testing that turn more visitors into customers. By Tythas.",
+      "Conversion rate optimisation. Audits, landing page fixes and A/B testing that turn more visitors into customers. By Tythas.",
   },
   {
     slug: "ai-automation",
@@ -626,7 +626,7 @@ export const services: Service[] = [
       },
     ],
     plansFootnote:
-      "Tool and usage costs (WhatsApp API, AI usage) are billed at actuals. Optional care plan from ₹999 a month.",
+      "Tool and usage costs (WhatsApp API, AI usage) are billed at actuals. An optional monthly care plan is available.",
     steps: [
       { title: "Map the busywork", text: "We find the tasks eating your team's time." },
       { title: "Automation plan", text: "What runs automatically, and what stays human.", approve: true },
@@ -639,7 +639,7 @@ export const services: Service[] = [
       { q: "Do I need to change my tools?", a: "Usually not. We build on WhatsApp, Google Sheets and the CRM you already use." },
     ],
     metaDescription:
-      "AI chatbots and automation from ₹4,999. WhatsApp and website bots that reply, follow up and book. By Tythas.",
+      "AI chatbots and automation. WhatsApp and website bots that reply, follow up and book. By Tythas.",
   },
 ];
 

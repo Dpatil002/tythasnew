@@ -195,7 +195,7 @@ export const homeFaqs: { q: string; a: string }[] = [
   },
   {
     q: "How much does it cost to work with Tythas?",
-    a: "Single services start from ₹1,999 a month for Google or Meta ads and ₹3,999 for a website. If you want everything handled, the Growth Partner plan starts from ₹14,999 a month. Every service page lists exact plans.",
+    a: "It depends on what you need. Every project is quoted to your goals after a free 15-minute call, with a clear scope, price and timeline before any work starts. Book a call or tell us about your project and we'll reply within 24 hours.",
   },
   {
     q: "I only have an idea. Can you help me build an MVP?",

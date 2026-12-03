@@ -57,7 +57,7 @@ export default function Nav() {
                         className="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-paper"
                       >
                         <span>{s.name}</span>
-                        <span className="text-[13px] text-subtle">from {s.fromPrice}</span>
+                        <span className="text-[13px] text-subtle">{s.tag}</span>
                       </Link>
                     </li>
                   ))}
@@ -91,7 +91,7 @@ export default function Nav() {
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}`} className="flex justify-between border-b border-line px-1 py-3">
                   <span className="font-medium">{s.name}</span>
-                  <span className="text-sm text-subtle">from {s.fromPrice}</span>
+                  <span className="text-sm text-subtle">{s.tag}</span>
                 </Link>
               </li>
             ))}

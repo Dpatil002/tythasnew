@@ -66,7 +66,7 @@ export default function Home() {
                     <span className="text-[24px] font-bold leading-[1.15] tracking-[-0.03em]">{s.name}</span>
                   </span>
                   <span className="text-body">{s.cardLine}</span>
-                  <span className="mt-auto text-sm font-semibold text-subtle">from <span className="text-ink">{s.fromPrice}</span></span>
+                  <span className="mt-auto text-sm font-semibold text-brand">Get a quote →</span>
                 </Link>
               </Reveal>
             ))}
