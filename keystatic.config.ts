@@ -1,5 +1,6 @@
 import { config, collection, fields } from "@keystatic/core";
 import { block } from "@keystatic/core/content-components";
+import { createElement as h } from "react";
 
 export const CATEGORIES = [
   { label: "AI Search", value: "AI Search" },
@@ -94,6 +95,12 @@ export default config({
             html: block({
               label: "Custom HTML",
               description: "Paste HTML (tables, embeds, widgets). It shows on the site as real HTML, not code.",
+              ContentView: ({ value }) => {
+                const code = (value.code ?? "").trim();
+                return code
+                  ? h("pre", { style: { margin: 0, padding: 12, maxHeight: 180, overflow: "hidden", fontSize: 12, lineHeight: 1.5, whiteSpace: "pre-wrap", wordBreak: "break-all", background: "#f4f6f8", borderRadius: 6, color: "#141e26" } }, code.length > 600 ? code.slice(0, 600) + "\n…" : code)
+                  : h("p", { style: { margin: 0, padding: 12, fontSize: 14, color: "#5b6068" } }, "Empty. Click Edit and paste your HTML.");
+              },
               schema: {
                 code: fields.text({
                   label: "HTML code",

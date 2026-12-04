@@ -32,7 +32,7 @@ export default async function BlogIndex() {
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-10">
           {featured && <Reveal>
             <Link href={`/blog/${featured.slug}`} className="group grid overflow-hidden rounded-[28px] border border-line bg-white transition-shadow hover:shadow-[0_30px_60px_-30px_rgba(20,30,38,0.3)] md:grid-cols-2">
-              <PostCover post={featured} className="min-h-[260px] md:min-h-[380px]" />
+              <PostCover post={featured} className="h-full min-h-[260px] md:min-h-[380px]" frame="flex items-center md:h-full" />
               <div className="flex flex-col justify-center gap-4 p-8 md:p-12">
                 <span className="text-sm font-semibold uppercase tracking-[0.12em] text-brand">Latest</span>
                 <h2 className="text-[clamp(28px,3vw,40px)] font-bold leading-tight tracking-[-0.03em] group-hover:text-brand">{featured.title}</h2>

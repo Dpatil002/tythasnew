@@ -38,7 +38,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const data = await getPost(slug);
   if (!data) notFound();
   const { post, node } = data;
-  const { content, toc } = prepareArticle(node);
+  const { content, toc: allHeadings } = prepareArticle(node);
+  const toc = allHeadings.filter((h) => h.level === 2);
   const author = post.author;
   const authorBio = author.slug ? (await getAuthor(author.slug))?.shortBio : undefined;
   const authorHref = author.slug ? `/author/${author.slug}` : null;
@@ -69,7 +70,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           </div>
         </header>
         <Reveal className="mx-auto max-w-[1040px] px-4">
-          <PostCover post={post} className="aspect-[16/7] rounded-[28px]" />
+          <PostCover post={post} className="aspect-[16/7]" frame="rounded-[28px]" sizes="(min-width: 1040px) 1040px, 100vw" priority />
         </Reveal>
         <div className="mx-auto grid max-w-[1240px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[210px_minmax(0,1fr)_270px] lg:px-10 xl:gap-14">
           <aside className="hidden lg:block">
