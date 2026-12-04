@@ -1,4 +1,5 @@
 import { config, collection, fields } from "@keystatic/core";
+import { block } from "@keystatic/core/content-components";
 
 export const CATEGORIES = [
   { label: "AI Search", value: "AI Search" },
@@ -88,6 +89,20 @@ export default config({
           options: {
             heading: [2, 3],
             image: { directory: "public/images/blog", publicPath: "/images/blog/" },
+          },
+          components: {
+            html: block({
+              label: "Custom HTML",
+              description: "Paste HTML (tables, embeds, widgets). It shows on the site as real HTML, not code.",
+              schema: {
+                code: fields.text({
+                  label: "HTML code",
+                  description: "Paste the full HTML. <style> and <script> tags are allowed.",
+                  multiline: true,
+                  validation: { length: { min: 1 } },
+                }),
+              },
+            }),
           },
         }),
       },

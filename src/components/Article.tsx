@@ -1,5 +1,6 @@
 import Markdoc, { Tag, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import React from "react";
+import HtmlEmbed from "./HtmlEmbed";
 
 export type TocItem = { id: string; text: string; level: 2 | 3 };
 
@@ -11,7 +12,12 @@ const textOf = (n: RenderableTreeNode): string =>
 
 /** Transforms the article and gives every H2/H3 a stable id, returning the table of contents. */
 export function prepareArticle(node: Node) {
-  const content = Markdoc.transform(node);
+  const content = Markdoc.transform(node, {
+    tags: {
+      // "Custom HTML" block from the Keystatic editor
+      html: { render: "HtmlEmbed", selfClosing: true, attributes: { code: { type: String, default: "" } } },
+    },
+  });
   const toc: TocItem[] = [];
   const used = new Map<string, number>();
   const walk = (n: RenderableTreeNode) => {
@@ -51,7 +57,7 @@ export default function Article({ content }: { content: RenderableTreeNode }) {
         "[&_table]:w-full [&_table]:border-collapse [&_table]:text-[16px] [&_td]:border [&_td]:border-line [&_td]:p-3 [&_th]:border [&_th]:border-line [&_th]:bg-paper [&_th]:p-3 [&_th]:text-left",
       ].join(" ")}
     >
-      {Markdoc.renderers.react(content, React)}
+      {Markdoc.renderers.react(content, React, { components: { HtmlEmbed } })}
     </div>
   );
 }
