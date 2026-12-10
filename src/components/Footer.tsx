@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
-import { InstagramIcon, LinkedInIcon } from "./icons";
 
 const company = [
   { label: "About", href: "/#about" },
@@ -38,8 +37,6 @@ export default function Footer() {
           <div className="flex flex-col gap-2.5">
             <p className="font-semibold">Connect</p>
             <a href={`mailto:${site.email}`} className="flex items-center gap-2 text-body hover:text-brand"><Mail aria-hidden className="h-[18px] w-[18px]" />Email</a>
-            <a href={site.instagram} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-body hover:text-brand"><InstagramIcon size={18} />Instagram</a>
-            <a href={site.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-body hover:text-brand"><LinkedInIcon size={18} />LinkedIn</a>
           </div>
         </div>
       </div>
