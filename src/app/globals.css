@@ -163,3 +163,6 @@ html.is-dark .site-header .logo-light { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .waves path { animation: none; } }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Hide the "Powered by Netlify" badge Netlify injects: it covered the contact form's Next button on phones */
+#nl-badge-frame { display: none !important; }
