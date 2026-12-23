@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { site, whatsappLink } from "@/lib/site";
+import { CTA_LABEL, site, whatsappLink } from "@/lib/site";
 import Reveal from "./motion/Reveal";
 import { ChatIcon, buttonClass } from "./ui";
 
@@ -36,10 +36,10 @@ function Tile({ children, className, delay }: { children: React.ReactNode; class
  * enter, app tiles that pop in, and a cursor that tours the scene clicking.
  */
 export default function ProjectCollage({
-  title = ["Ready to grow", "your business?"],
-  text = "Tell us what you're building and where you want to go. We'll figure out how to get you there.",
+  title = ["Find out what to fix", "first, in a free", "15-minute call"],
+  text = "Tell us where your business is and where you want it to go. You leave the call with clear next steps.",
 }: {
-  title?: [string, string];
+  title?: string[];
   text?: string;
 }) {
   const areaRef = useRef<HTMLDivElement>(null);
@@ -135,7 +135,7 @@ export default function ProjectCollage({
             <Reveal variant="fade" delay={150} threshold={0.3}>
               <div className={`${card} overflow-hidden p-2`}>
                 <div className="flex aspect-[4/3] flex-col justify-between rounded-lg bg-[radial-gradient(120%_120%_at_0%_0%,#2E62D9,#141E26)] p-3 text-white">
-                  <span className="self-start rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold">Strategy call · 30 min</span>
+                  <span className="self-start rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold">Free call · 15 min</span>
                   <div className="flex items-end gap-2">
                     <span className="h-10 w-10 rounded-full bg-[#F8DFF1]" /><span className="h-10 w-10 rounded-full bg-[#DCEFF4]" />
                     <span className="ml-auto rounded-md bg-[#D9480F] px-1.5 py-0.5 text-[10px]">● REC</span>
@@ -187,18 +187,19 @@ export default function ProjectCollage({
 
         {/* copy */}
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-6">
-          <Reveal as="h2" className="text-[clamp(40px,4.4vw,64px)] font-bold leading-[1.02] tracking-[-0.045em]">
-            <span className="block border-b border-dotted border-[#C9CED4] pb-1">{title[0]}</span>
-            <span className="block border-b border-dotted border-[#C9CED4] pb-1">{title[1]}</span>
+          <Reveal as="h2" className="text-[clamp(36px,3.9vw,56px)] font-bold leading-[1.04] tracking-[-0.045em]">
+            {title.map((line) => (
+              <span key={line} className="block border-b border-dotted border-[#C9CED4] pb-1">{line}</span>
+            ))}
           </Reveal>
           <Reveal as="p" delay={120} className="max-w-[500px] text-[19px] text-body">{text}</Reveal>
           <Reveal delay={220} className="flex flex-wrap items-center gap-5">
-            <Link href="/contact" className={buttonClass("primary", "min-w-[200px]")}>Let&apos;s talk</Link>
+            <a href={site.introCallUrl} target="_blank" rel="noreferrer" className={buttonClass("primary", "min-w-[200px]")}>{CTA_LABEL}</a>
             <a href={whatsappLink("Hi Tythas, I'd like to grow my business.")} target="_blank" rel="noreferrer" className={buttonClass("secondary", "gap-2")}>
               <Image src="/icons/whatsapp.svg" alt="" width={20} height={20} /> Chat on WhatsApp
             </a>
           </Reveal>
-          <Reveal as="p" delay={300} className="text-sm text-subtle">We reply within {site.replyTime}. Or email <a href={`mailto:${site.email}`} className="font-semibold text-ink underline-offset-4 hover:underline">{site.email}</a></Reveal>
+          <Reveal as="p" delay={300} className="text-sm text-subtle">We reply within {site.replyTime}, Monday to Saturday. Or use the <Link href="/contact" className="font-semibold text-ink underline-offset-4 hover:underline">contact form</Link>, or email <a href={`mailto:${site.email}`} className="font-semibold text-ink underline-offset-4 hover:underline">{site.email}</a></Reveal>
         </div>
       </div>
     </section>

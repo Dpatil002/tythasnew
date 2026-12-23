@@ -16,7 +16,7 @@ const inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Tythas Digital · We build the systems that make growth happen",
+    default: "Tythas Digital: websites, SEO and ads agency in Pune",
     template: "%s · Tythas Digital",
   },
   description:

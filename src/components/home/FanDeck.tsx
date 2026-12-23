@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Eye, MessagesSquare, Rocket } from "lucide-react";
 import Reveal from "../motion/Reveal";
 import { buttonClass } from "../ui";
+import { CTA_LABEL, site } from "@/lib/site";
 
 function Comment({ time, text }: { time: string; text: string }) {
   return (
@@ -22,7 +22,7 @@ function Comment({ time, text }: { time: string; text: string }) {
 }
 
 /** Deck of project cards that fans open when it scrolls into view (onlines.com.ar portfolio block). */
-export default function FanDeck() {
+export default function FanDeck({ embedded = false }: { embedded?: boolean }) {
   const deckRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -39,11 +39,11 @@ export default function FanDeck() {
   const card = "absolute left-1/2 top-1/2 overflow-hidden rounded-[22px] shadow-[0_30px_60px_-20px_rgba(20,30,38,0.45)] transition-[translate,rotate] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]";
 
   return (
-    <section className="overflow-hidden py-20 md:py-32">
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-16 px-4 sm:px-6 lg:px-10">
+    <div className={embedded ? "mt-16 overflow-hidden md:mt-24" : "overflow-hidden py-20 md:py-32"}>
+      <div className={`mx-auto flex max-w-[1240px] flex-wrap items-center gap-16 ${embedded ? "" : "px-4 sm:px-6 lg:px-10"}`}>
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-6">
           <Reveal as="p" className="text-sm font-semibold uppercase tracking-[0.12em] text-brand">How we collaborate</Reveal>
-          <Reveal as="h2" delay={80} className="text-[clamp(36px,4.6vw,64px)] font-bold leading-[1.03] tracking-tighter">
+          <Reveal as={embedded ? "h3" : "h2"} delay={80} className={`${embedded ? "text-[clamp(30px,3.4vw,48px)]" : "text-[clamp(36px,4.6vw,64px)]"} font-bold leading-[1.05] tracking-tighter`}>
             Built with you, not just for you.
           </Reveal>
           <Reveal as="p" delay={160} className="max-w-[520px] text-[19px] text-body">
@@ -56,12 +56,14 @@ export default function FanDeck() {
               { Icon: Rocket, t: "Nothing goes live until you approve it" },
             ].map(({ Icon, t }, i) => (
               <Reveal as="li" key={t} delay={240 + i * 80} className="flex items-center gap-3 text-[17px]">
-                <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand"><Icon className="h-5 w-5" strokeWidth={1.8} /></span>
+                <span aria-hidden className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-brand-soft text-brand"><Icon className="h-5 w-5" strokeWidth={1.8} /></span>
                 {t}
               </Reveal>
             ))}
           </ul>
-          <Reveal delay={480}><Link href="/contact" className={buttonClass("primary")}>Start a project</Link></Reveal>
+          {!embedded && (
+            <Reveal delay={480}><a href={site.introCallUrl} target="_blank" rel="noreferrer" className={buttonClass("primary")}>{CTA_LABEL}</a></Reveal>
+          )}
         </div>
 
         <div ref={deckRef} aria-hidden className="group relative h-[420px] min-w-0 flex-[1_1_480px] max-sm:scale-[0.78] sm:h-[540px]">
@@ -134,6 +136,6 @@ export default function FanDeck() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

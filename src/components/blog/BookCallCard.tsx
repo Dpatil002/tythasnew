@@ -18,7 +18,7 @@ export default function BookCallCard({ className = "" }: { className?: string })
         rel="noreferrer"
         className="relative mt-5 inline-flex h-11 w-full items-center justify-center rounded-full bg-brand text-[15px] font-semibold text-white transition-colors hover:bg-white hover:text-ink"
       >
-        Book a free call
+        Book a free 15-min call
       </a>
     </aside>
   );

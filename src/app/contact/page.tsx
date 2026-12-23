@@ -31,7 +31,7 @@ export default function ContactPage() {
               <span aria-hidden className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-xl bg-white/10">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FB3F5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" /></svg>
               </span>
-              <span className="flex flex-col"><span className="text-[13px] text-[#A9B0B8]">Prefer to talk?</span><span className="font-semibold">Book a free 15-min intro call</span></span>
+              <span className="flex flex-col"><span className="text-[13px] text-[#A9B0B8]">Prefer to talk?</span><span className="font-semibold">Book a free 15-min call</span></span>
             </a>
             <a href={`mailto:${site.email}`} className={`${card} hover:border-brand`}>
               <span aria-hidden className={iconBox}>
@@ -39,12 +39,19 @@ export default function ContactPage() {
               </span>
               <span className="flex flex-col"><span className="text-[13px] text-subtle">Email</span><span className="font-semibold">{site.email}</span></span>
             </a>
-            <a href={whatsappLink("Hi Tythas!")} target="_blank" rel="noreferrer" className={`${card} hover:border-brand`}>
+            <div className={card}>
               <span aria-hidden className={iconBox}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1457CB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>
               </span>
-              <span className="flex flex-col"><span className="text-[13px] text-subtle">WhatsApp</span><span className="font-semibold">{site.whatsappDisplay}</span></span>
-            </a>
+              <span className="flex flex-col">
+                <span className="text-[13px] text-subtle">WhatsApp</span>
+                <span className="flex flex-wrap gap-x-2 font-semibold">
+                  <a href={whatsappLink("Hi Tythas!")} target="_blank" rel="noreferrer" className="hover:text-brand">{site.whatsappDisplay}</a>
+                  <span aria-hidden className="text-subtle">·</span>
+                  <a href={whatsappLink("Hi Tythas!", site.whatsappNumber2)} target="_blank" rel="noreferrer" className="hover:text-brand">{site.whatsappDisplay2}</a>
+                </span>
+              </span>
+            </div>
             <div className={card}>
               <span aria-hidden className={iconBox}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1457CB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>

@@ -100,7 +100,7 @@ export default function DarkBlock() {
                   ))}
                 </ul>
               </DarkModeTrigger>
-              <Reveal delay={200}><a href={site.introCallUrl} target="_blank" rel="noreferrer" className={buttonClass("primary", "px-10")}>Book a free call</a></Reveal>
+              <Reveal delay={200}><a href={site.introCallUrl} target="_blank" rel="noreferrer" className={buttonClass("primary", "px-10")}>Book a free 15-min call</a></Reveal>
             </div>
 
             {/* laptop with animated halftone screen, bleeding off the card edge */}

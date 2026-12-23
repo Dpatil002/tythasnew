@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { services } from "@/lib/services";
 import { buttonClass } from "./ui";
+import { CTA_LABEL, site } from "@/lib/site";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -67,7 +68,7 @@ export default function Nav() {
           </div>
           <Link href="/work" className="hover:text-brand">Work</Link>
           <Link href="/blog" className="hover:text-brand">Blog</Link>
-          <Link href="/contact" className={buttonClass("primary")}>Let&apos;s talk</Link>
+          <a href={site.introCallUrl} target="_blank" rel="noreferrer" className={buttonClass("primary", "whitespace-nowrap")}>{CTA_LABEL}</a>
         </div>
 
         <button
@@ -100,7 +101,8 @@ export default function Nav() {
             <Link href="/work" className="px-1 py-2 font-medium">Work</Link>
             <Link href="/blog" className="px-1 py-2 font-medium">Blog</Link>
           </div>
-          <Link href="/contact" className={buttonClass("primary", "w-full")}>Let&apos;s talk</Link>
+          <a href={site.introCallUrl} target="_blank" rel="noreferrer" className={buttonClass("primary", "w-full")}>{CTA_LABEL}</a>
+          <Link href="/contact" className={buttonClass("secondary", "mt-2 w-full")}>Contact us</Link>
         </div>
       )}
     </header>

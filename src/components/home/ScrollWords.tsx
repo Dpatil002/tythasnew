@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { buttonClass } from "../ui";
+import { CTA_LABEL, site } from "@/lib/site";
 
-const LINE_1 = "We don't just help businesses grow.";
-const LINE_2 = "We build the systems that make growth happen.";
+const LINE_1 = "One team for your website,";
+const LINE_2 = "SEO, ads and automation";
 const SUB = "From attracting the right customers to turning interest into revenue, we bring strategy, technology and marketing together to make your next stage of growth happen.";
 
 /**
@@ -63,8 +64,8 @@ export default function ScrollWords() {
           </h2>
           <p className="max-w-[680px] text-[clamp(18px,1.6vw,22px)] leading-relaxed">{split(SUB)}</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className={buttonClass("primary")}>Let&apos;s talk</Link>
-            <Link href="/#work" className={buttonClass("secondary")}>See our work</Link>
+            <a href={site.introCallUrl} target="_blank" rel="noreferrer" className={buttonClass("primary")}>{CTA_LABEL}</a>
+            <Link href="/work" className={buttonClass("secondary")}>See our work</Link>
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ export function PartnerBand() {
           <span className="text-on-dark">Website, SEO, ads and AI automation from one team and one plan. You approve, we execute.</span>
         </div>
         <div className="flex flex-col items-start gap-3">
-          <ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer">Book a free call</ButtonLink>
+          <ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer">Book a free 15-min call</ButtonLink>
           <ButtonLink href="/contact" variant="inverse">Contact us</ButtonLink>
         </div>
       </div>

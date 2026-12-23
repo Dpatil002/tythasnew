@@ -137,9 +137,9 @@ export default function CaseStudies() {
       style={{ background: "linear-gradient(160deg, #2156D6 0%, #3A3FC4 40%, #3B2A9E 75%, #2A1C78 100%)" }}
     >
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-6 px-4 sm:px-6 lg:px-10">
-        <div className="flex max-w-[640px] flex-col gap-4">
+        <div className="flex max-w-[720px] flex-col gap-4">
           <Reveal as="span" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/70">Case studies</Reveal>
-          <Reveal as="h2" delay={80} className="text-[clamp(36px,4.6vw,60px)] font-bold leading-[1.05] tracking-tighter">Results that matter.</Reveal>
+          <Reveal as="h2" delay={80} className="text-[clamp(32px,3.8vw,52px)] font-bold leading-[1.06] tracking-tighter">40 to 250 enquiries a month, and other client results</Reveal>
           <Reveal as="p" delay={160} className="text-[17px] leading-relaxed text-white/75">
             Healthcare, real estate, AI, SaaS and e-commerce. See how strategy-led design turned each project into measurable results.
           </Reveal>

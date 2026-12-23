@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Bot, ChartColumn, ClipboardList, CodeXml, Megaphone, PencilRuler, Rocket, Search, Target, TrendingUp } from "lucide-react";
 import { services } from "@/lib/services";
 import { homeFaqs } from "@/lib/home";
-import { site } from "@/lib/site";
+import { CTA_LABEL, site } from "@/lib/site";
 import { ButtonLink } from "@/components/ui";
 import { IconBadge } from "@/components/icons";
 import HeroCanvas from "@/components/HeroCanvas";
@@ -10,7 +10,6 @@ import Reveal from "@/components/motion/Reveal";
 import LogoMarquee from "@/components/home/LogoMarquee";
 import ScrollWords from "@/components/home/ScrollWords";
 import FanDeck from "@/components/home/FanDeck";
-import DarkBlock from "@/components/home/DarkBlock";
 import CaseStudies from "@/components/home/CaseStudies";
 import Reviews from "@/components/home/Reviews";
 import BlogTeaser from "@/components/home/BlogTeaser";
@@ -38,6 +37,9 @@ export default function Home() {
     <>
       <HeroCanvas />
       <LogoMarquee />
+      <CaseStudies />
+      {/* Client quotes: shown automatically once 3+ real reviews are added in src/lib/home.ts */}
+      <Reviews />
       <ScrollWords />
 
       {/* SERVICES */}
@@ -46,7 +48,7 @@ export default function Home() {
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div className="flex max-w-[680px] flex-col gap-4">
               <Reveal as="p" className="text-sm font-semibold uppercase tracking-[0.12em] text-brand">Services</Reveal>
-              <Reveal as="h2" delay={80} className="text-[clamp(36px,4.6vw,64px)] font-bold leading-[1.03] tracking-tighter">Everything your business needs to grow.</Reveal>
+              <Reveal as="h2" delay={80} className="text-[clamp(36px,4.6vw,64px)] font-bold leading-[1.03] tracking-tighter">Websites, SEO, ads and automation</Reveal>
             </div>
             <Reveal as="p" delay={160} className="max-w-[380px] text-lg text-body">From building your digital presence and authority to bringing in customers, we take care of the digital work that moves your business forward.</Reveal>
           </div>
@@ -66,7 +68,7 @@ export default function Home() {
                     <span className="text-[24px] font-bold leading-[1.15] tracking-[-0.03em]">{s.name}</span>
                   </span>
                   <span className="text-body">{s.cardLine}</span>
-                  <span className="mt-auto text-sm font-semibold text-brand">Get a quote →</span>
+                  <span className="mt-auto text-sm font-semibold text-brand">See {s.name} service →</span>
                 </Link>
               </Reveal>
             ))}
@@ -78,15 +80,13 @@ export default function Home() {
                   <span className="text-[24px] font-bold leading-[1.15] tracking-[-0.03em]">Free Growth Consultation</span>
                 </span>
                 <span className="text-on-dark">Not sure what&apos;s holding your business back? Let&apos;s find the gaps and figure out what to fix first.</span>
-                <span className="mt-auto text-sm font-semibold text-brand-light">Book a free call →</span>
+                <span className="mt-auto text-sm font-semibold text-brand-light">Book a free 15-min call →</span>
               </Link>
             </Reveal>
           </div>
         </div>
       </section>
 
-      <div className="bg-white"><FanDeck /></div>
-      <DarkBlock />
 
       {/* HOW WE WORK */}
       <section id="how" className="grid-canvas scroll-mt-20 border-y border-[#EDEDED] py-20 md:py-32">
@@ -96,7 +96,7 @@ export default function Home() {
               <Reveal as="p" className="text-sm font-semibold uppercase tracking-[0.12em] text-brand">How we work</Reveal>
               <Reveal as="h2" delay={80} className="text-[clamp(36px,4.6vw,64px)] font-bold leading-[1.03] tracking-tighter">From business goals to real growth.</Reveal>
             </div>
-            <Reveal delay={160}><ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer">Book a free call</ButtonLink></Reveal>
+            <Reveal delay={160}><ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer">{CTA_LABEL}</ButtonLink></Reveal>
           </div>
           <Reveal as="p" delay={200} className="-mt-4 mb-12 max-w-[760px] text-lg text-body">
             We&apos;re not here to complete a list of marketing tasks. We&apos;re here to make a measurable difference to your business. We plan, build, launch and keep improving. You stay informed. We take care of the execution.
@@ -113,10 +113,9 @@ export default function Home() {
               </Reveal>
             ))}
           </ol>
+          <FanDeck embedded />
         </div>
       </section>
-
-      <CaseStudies />
 
       {/* TEAM */}
       <section id="about" className="scroll-mt-20 py-20 md:py-32">
@@ -138,8 +137,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Reviews: shown automatically once real reviews are added in src/lib/home.ts */}
-      <Reviews />
       <BlogTeaser />
       <Faq items={homeFaqs} intro="Still unsure? Ask us anything on a free 15-minute call." />
       <ProjectCollage />

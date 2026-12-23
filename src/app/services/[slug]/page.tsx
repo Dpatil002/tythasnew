@@ -125,8 +125,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             <p className="text-[clamp(26px,3vw,40px)] font-bold leading-[1.1] tracking-[-0.035em]">{s.hook}</p>
             <p className="max-w-[560px] text-[19px] text-body">{s.intro}</p>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href={`/contact?service=${s.slug}`}>Get a quote</ButtonLink>
-              <ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer" variant="secondary">Book a free call</ButtonLink>
+              <ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer">Book a free 15-min call</ButtonLink>
+              <ButtonLink href={`/contact?service=${s.slug}`} variant="secondary">Get a quote</ButtonLink>
             </div>
           </div>
           <div className="flex min-w-0 flex-[0_1_380px] flex-col gap-3.5">
@@ -134,8 +134,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             <div className="flex flex-col gap-3 rounded-[22px] bg-ink p-[26px] text-white">
               <span className="text-sm text-[#A9B0B8]">Pricing</span>
               <span className="text-[26px] font-bold leading-tight tracking-[-0.03em]">Quoted to your goals, not a price list.</span>
-              <span className="text-[15px] text-on-dark">Tell us what you need. You get a clear scope, price and timeline within 24 hours.</span>
-              <a href={site.introCallUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-brand px-5 font-semibold text-white hover:bg-white hover:text-ink">Book a free call</a>
+              <span className="text-[15px] text-on-dark">Tell us what you need. You get a clear scope, price and timeline within 24 hours, Monday to Saturday.</span>
+              <a href={site.introCallUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-brand px-5 font-semibold text-white hover:bg-white hover:text-ink">Book a free 15-min call</a>
             </div>
           </div>
         </Container>
@@ -186,7 +186,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           )}
           {s.plansFootnote && <p className="text-center text-body">{s.plansFootnote}</p>}
           <div className="flex flex-wrap justify-center gap-3">
-            <ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer">Book a free call</ButtonLink>
+            <ButtonLink href={site.introCallUrl} target="_blank" rel="noreferrer">Book a free 15-min call</ButtonLink>
             <ButtonLink href={`/contact?service=${s.slug}`} variant="secondary">Contact us</ButtonLink>
           </div>
         </Container>
@@ -213,7 +213,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       <Faq items={s.faqs} title={`${s.name}: questions`} />
 
       <PartnerBand />
-      <ProjectCollage title={["Ready when", "you are."]} text="Tell us what you need. We'll reply within 24 hours with the next step and a clear quote." />
+      <ProjectCollage title={["Ready when", "you are."]} text="Tell us what you need. We reply within 24 hours, Monday to Saturday, with the next step and a clear quote." />
 
       <script
         type="application/ld+json"

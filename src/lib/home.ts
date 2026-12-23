@@ -84,13 +84,13 @@ export const caseStudies: CaseStudy[] = [
     sector: "Healthcare · United Kingdom",
     title: "Ear Wax Removal Clinic, UK",
     headline: "+200% appointment enquiries for a London ear-care clinic",
-    summary: "7,900% increase in organic traffic over a 12-month period. Clicks went from 40 to a steady 4,000.",
-    short: "7,900% increase in organic traffic over 12 months. Clicks went from 40 to a steady 4,000.",
+    summary: "Organic clicks from Google grew from 40 to a steady 4,000 over a 12-month period.",
+    short: "Organic clicks from Google grew from 40 to a steady 4,000 over 12 months.",
     tags: ["Healthcare", "SEO", "CRO", "Website"],
     stats: [
       { value: "+200%", label: "appointment enquiries" },
-      { value: "+3x", label: "website conversions" },
-      { value: "7,900%", label: "organic traffic growth" },
+      { value: "3x", label: "website conversions" },
+      { value: "40 → 4,000", label: "organic clicks in 12 months" },
     ],
     device: "browser",
     accent: "#2E62D9",
@@ -191,7 +191,7 @@ export const reviewSummary: { rating: string; count: string; source: string } | 
 export const homeFaqs: { q: string; a: string }[] = [
   {
     q: "How involved do I need to be?",
-    a: "As much or as little as you like. We plan, build, launch and keep improving. You stay informed with clear updates, and we check in before anything big goes live. No briefing five vendors, no chasing updates.",
+    a: "As much or as little as you like. We plan, build, launch and keep improving. You stay informed with clear updates, and nothing goes live until you approve it. No briefing five vendors, no chasing updates.",
   },
   {
     q: "How much does it cost to work with Tythas?",
