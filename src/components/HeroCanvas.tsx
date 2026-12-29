@@ -2,21 +2,17 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import Link from "next/link";
-import { buttonClass } from "./ui";
-import { CTA_LABEL, site } from "@/lib/site";
+import { ChatIcon } from "./ui";
 
 /* ------------------------------------------------------------------
-   Homepage hero. The message (eyebrow, headline, subhead, booking
-   button) sits on the left and is never covered. The "Figma canvas"
-   animation lives in its own area on the right on desktop, and as one
-   typing bubble under the text on phones:
+   Interactive "Figma canvas" hero, modelled on onlines.com.ar:
    1. Grid cells light up in a trail behind the mouse
    2. Role cursors fly in, then wander along looping paths and "click"
    3. Tool tiles pop in, everything else fades in, staggered
    4. Idle floating + scroll parallax on cards and tiles
-   5. Autopilot toggle flips on its own (and on click)
-   6. A Tythas chat bubble types out client results
+   5. The headline + selection box can be dragged around
+   6. Autopilot toggle flips on its own (and on click)
+   7. A Tythas chat bubble types out status updates
    All continuous motion runs in one requestAnimationFrame loop that
    pauses when the hero is off-screen. Reduced-motion users get a
    static, fully visible hero.
@@ -25,25 +21,31 @@ import { CTA_LABEL, site } from "@/lib/site";
 const CELL = 72;
 const TRAIL = 12;
 
-
 type Pt = [number, number];
 type CursorDef = { label: string; color: string; dark?: boolean; pos: CSSProperties; from: Pt; path: Pt[]; delay: number };
 
 const CURSORS: CursorDef[] = [
-  { label: "Growth Strategist", color: "#1E8A4C", pos: { left: "30%", top: "36%" }, from: [-300, -300], delay: 0,
-    path: [[0, 0], [90, 60], [150, 20], [70, -10], [-20, 30], [0, 0]] },
-  { label: "SEO Specialist", color: "#2E62D9", pos: { left: "36%", top: "2%" }, from: [300, -300], delay: 150,
-    path: [[0, 0], [-90, 40], [-40, 100], [60, 70], [30, -10], [0, 0]] },
-  { label: "Ads Manager", color: "#C2329E", pos: { left: "56%", bottom: "36%" }, from: [0, 400], delay: 300,
-    path: [[0, 0], [-80, -30], [-30, -90], [70, -60], [100, 10], [0, 0]] },
-  { label: "You, approving", color: "#D9480F", pos: { right: "10%", bottom: "8%" }, from: [400, 300], delay: 450,
-    path: [[0, 0], [-110, -20], [-150, -100], [-60, -130], [-20, -50], [0, 0]] },
+  { label: "Growth Strategist", color: "#1E8A4C", pos: { left: "25%", top: "7%" }, from: [-500, -400], delay: 0,
+    path: [[0, 0], [160, 120], [260, 40], [120, -20], [-60, 60], [0, 0]] },
+  { label: "SEO Specialist", color: "#2E62D9", pos: { right: "27%", top: "16%" }, from: [500, -400], delay: 150,
+    path: [[0, 0], [-180, 80], [-80, 200], [120, 140], [60, -30], [0, 0]] },
+  { label: "UI Designer", color: "#5B4BD6", pos: { left: "3%", top: "53%" }, from: [-600, 0], delay: 300,
+    path: [[0, 0], [200, -120], [300, 60], [140, 160], [-20, 80], [0, 0]] },
+  { label: "Ads Manager", color: "#C2329E", pos: { left: "42%", bottom: "25%" }, from: [0, 600], delay: 450,
+    path: [[0, 0], [-160, -60], [-60, -180], [140, -120], [200, 20], [0, 0]] },
+  { label: "Developer", color: "#1C7F99", pos: { left: "21%", bottom: "7%" }, from: [-500, 500], delay: 600,
+    path: [[0, 0], [140, -200], [-60, -260], [-120, -100], [60, -40], [0, 0]] },
+  { label: "AI Engineer", color: "#F2C230", dark: true, pos: { left: "39%", bottom: "8%" }, from: [300, 600], delay: 750,
+    path: [[0, 0], [180, -140], [320, -60], [200, 0], [60, -80], [0, 0]] },
+  { label: "You, approving", color: "#D9480F", pos: { right: "13%", bottom: "28%" }, from: [600, 400], delay: 900,
+    path: [[0, 0], [-220, -40], [-300, -200], [-120, -260], [-40, -100], [0, 0]] },
 ];
 
 const MESSAGES = [
-  "SB Patil Group: enquiries up from 40 to 250 a month.",
+  "Let's grow your business online.",
   "Decospaa: ₹28 lakh in deals from ₹8,385 of Google Ads.",
   "Dewaxify: appointment enquiries up 200%.",
+  "SB Patil Group: enquiries up from 40 to 250 a month.",
   "Gixel Labs: organic enquiries up 300%.",
 ];
 
@@ -84,9 +86,12 @@ const wireDot = "h-2 w-2 rounded-full border border-[#BDBDBD]";
 export default function HeroCanvas() {
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<HTMLDivElement>(null);
   const [started, setStarted] = useState(false);
   const [autopilot, setAutopilot] = useState(true);
   const [typed, setTyped] = useState(MESSAGES[0]);
+  const [dragging, setDragging] = useState(false);
+  const [hasDragged, setHasDragged] = useState(false);
 
   /* Kick off the intro shortly after mount */
   useEffect(() => {
@@ -265,6 +270,49 @@ export default function HeroCanvas() {
     };
   }, [started]);
 
+  /* Drag the headline + selection box around the canvas */
+  useEffect(() => {
+    const el = dragRef.current, section = sectionRef.current;
+    if (!el || !section) return;
+    let ox = 0, oy = 0, sx = 0, sy = 0, startOx = 0, startOy = 0;
+    let bounds = { minX: 0, maxX: 0, minY: 0, maxY: 0 };
+    let active = false, raf = 0, px = 0, py = 0;
+    const apply = () => {
+      raf = 0;
+      ox = Math.max(bounds.minX, Math.min(bounds.maxX, startOx + px - sx));
+      oy = Math.max(bounds.minY, Math.min(bounds.maxY, startOy + py - sy));
+      el.style.transform = `translate(${ox}px, ${oy}px)`;
+    };
+    const down = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return; // keep page scroll on phones
+      e.preventDefault();
+      active = true;
+      setDragging(true);
+      setHasDragged(true);
+      const s = section.getBoundingClientRect(), r = el.getBoundingClientRect();
+      startOx = ox; startOy = oy; sx = px = e.clientX; sy = py = e.clientY;
+      bounds = { minX: ox - (r.left - s.left), maxX: ox + (s.right - r.right), minY: oy - (r.top - s.top), maxY: oy + (s.bottom - r.bottom) };
+      el.setPointerCapture(e.pointerId);
+    };
+    const move = (e: PointerEvent) => {
+      if (!active) return;
+      px = e.clientX; py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    const up = () => { active = false; setDragging(false); };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   /* entrance helpers */
   const fade = (delay: number): CSSProperties => ({ transitionDelay: `${delay}ms` });
   const fadeCls = `transition-[opacity,translate] duration-700 ease-out ${started ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`;
@@ -274,130 +322,145 @@ export default function HeroCanvas() {
     <section
       ref={sectionRef}
       aria-label="Intro"
-      className="relative overflow-hidden border-b border-[#EDEDED] bg-white"
+      className="relative flex min-h-[520px] items-center justify-center overflow-hidden border-b border-[#EDEDED] bg-white md:min-h-[clamp(620px,60vw,860px)]"
     >
       {/* Grid + lit-cell layer */}
       <div ref={gridRef} aria-hidden className="grid-canvas absolute inset-0" />
 
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-4 pb-14 pt-8 sm:px-6 md:min-h-[clamp(600px,52vw,760px)] md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-8 md:py-20 lg:px-10">
-        {/* Message: always readable, nothing floats over it */}
-        <div className="relative z-[8] flex flex-col items-start gap-5 md:gap-6">
-          <p className={`inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[13px] font-semibold text-ink md:text-sm ${fadeCls}`} style={fade(0)}>
-            <span aria-hidden className="h-2 w-2 rounded-full bg-brand" />
-            Digital growth agency for founders and brands
-          </p>
-          <div className={`relative -ml-1 border-[1.5px] border-dashed px-[clamp(10px,1.4vw,18px)] py-[clamp(4px,0.8vw,10px)] transition-[border-color] duration-500 ${started ? "border-[#B8BCC2]" : "border-transparent"}`}>
-            {(["-left-1.5 -top-1.5", "-right-1.5 -top-1.5", "-left-1.5 -bottom-1.5", "-right-1.5 -bottom-1.5"] as const).map((pos) => (
-              <span key={pos} aria-hidden className={`absolute h-2.5 w-2.5 border-[1.5px] border-[#B8BCC2] bg-white transition-opacity duration-500 ${pos} ${started ? "opacity-100" : "opacity-0"}`} style={fade(500)} />
-            ))}
-            <h1 className="max-w-[640px] text-[clamp(38px,4.3vw,62px)] font-extrabold leading-[1.02] tracking-[-0.045em]">
-              Get more enquiries from your website, search and ads
-            </h1>
-          </div>
-          <p className={`max-w-[540px] text-[17px] leading-relaxed text-body md:text-[19px] ${fadeCls}`} style={fade(150)}>
-            We plan, build and run your site, SEO, Google Ads and Meta Ads. SB Patil Group went from 40 to 250 enquiries a month.
-          </p>
-          <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${fadeCls}`} style={fade(250)}>
-            <a href={site.introCallUrl} target="_blank" rel="noreferrer" className={buttonClass("primary", "px-7")}>{CTA_LABEL}</a>
-            <Link href="/work" className="group inline-flex items-center gap-1.5 font-semibold text-ink underline-offset-4 hover:text-brand hover:underline">
-              See client results
-              <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-            </Link>
+      {/* Draggable headline */}
+      <div
+        ref={dragRef}
+        className={`relative z-[5] touch-pan-y select-none ${dragging ? "cursor-grabbing" : "md:cursor-grab"}`}
+      >
+        <div className={`relative px-[clamp(16px,3vw,44px)] py-[clamp(8px,1.5vw,20px)] transition-[border-color] duration-500 border-[1.5px] border-dashed ${started ? "border-[#B8BCC2]" : "border-transparent"}`}>
+          {(["-left-1.5 -top-1.5", "left-1/2 -translate-x-1/2 -top-1.5", "-right-1.5 -top-1.5", "-left-1.5 -bottom-1.5", "left-1/2 -translate-x-1/2 -bottom-1.5", "-right-1.5 -bottom-1.5"] as const).map((p) => (
+            <span key={p} aria-hidden className={`absolute h-2.5 w-2.5 border-[1.5px] border-[#B8BCC2] bg-white transition-opacity duration-500 ${p} ${started ? "opacity-100" : "opacity-0"}`} style={fade(500)} />
+          ))}
+          <h1 className="text-[clamp(72px,15vw,240px)] font-extrabold leading-[0.95] tracking-[-0.065em]">Growth.</h1>
+        </div>
+        {!hasDragged && (
+          <span aria-hidden className={`absolute -bottom-9 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-medium text-white md:block ${fadeCls}`} style={fade(2200)}>
+            Drag me
+          </span>
+        )}
+      </div>
+
+      {/* Autopilot toggle */}
+      <div className={`absolute left-1/2 top-[12%] z-[6] -translate-x-1/2 md:top-[15%] ${fadeCls}`} style={fade(900)}>
+        <button
+          type="button"
+          aria-pressed={autopilot}
+          onClick={() => setAutopilot((v) => !v)}
+          className="flex items-center gap-4 rounded-[18px] bg-white px-[18px] py-3.5 shadow-[0_10px_30px_rgba(20,30,38,0.08)]"
+        >
+          <span className="text-[17px] font-medium">Autopilot</span>
+          <span aria-hidden className={`relative block h-8 w-[54px] rounded-full transition-colors duration-300 ${autopilot ? "bg-brand" : "bg-[#D5D9DE]"}`}>
+            <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-[left] duration-300 ${autopilot ? "left-[26px]" : "left-1"}`} />
+          </span>
+        </button>
+      </div>
+
+      {/* Phone: one typing bubble under the word */}
+      <div className={`absolute bottom-[10%] left-1/2 z-[6] w-[92%] max-w-[380px] -translate-x-1/2 md:hidden ${fadeCls}`} style={fade(1200)}>
+        <Bubble><span aria-live="off">{typed}<span className="typing-caret" /></span></Bubble>
+      </div>
+
+      {/* Desktop canvas objects */}
+      <div className="hidden md:contents">
+        {/* wireframe, top-left */}
+        <div className={`absolute left-[2%] top-[12%] z-[1] ${fadeCls}`} style={fade(200)}>
+          <div data-float data-rot="-4" data-parallax="0.12" aria-hidden style={{ transform: "rotate(-4deg)" }} className="flex h-[230px] w-[300px] flex-col overflow-hidden rounded-[14px] border border-[#E3E3E3] bg-white shadow-[0_8px_24px_rgba(22,23,26,0.05)]">
+            <div className={wireBar}><span className={wireDot} /><span className={wireDot} /><span className={wireDot} /></div>
+            <div className="flex flex-1 gap-3 p-[18px]">
+              <div className="flex flex-1 flex-col gap-2"><span className="h-11 w-11 rounded-full bg-[#F0F0F0]" /><span className="h-2 rounded bg-[#EEE]" /><span className="h-2 w-[70%] rounded bg-[#EEE]" /></div>
+              <div className="grid flex-[2] grid-cols-2 gap-2"><span className="rounded-md bg-[#F0F0F0]" /><span className="rounded-md bg-[#F0F0F0]" /><span className="rounded-md bg-[#F0F0F0]" /><span className="rounded-md bg-[#F0F0F0]" /></div>
+            </div>
           </div>
         </div>
 
-        {/* Phone: one typing bubble under the text */}
-        <div className={`relative z-[6] w-full max-w-[400px] md:hidden ${fadeCls}`} style={fade(600)}>
-          <Bubble><span aria-live="off">{typed}<span className="typing-caret" /></span></Bubble>
+        {/* growth report, top-right */}
+        <div className={`absolute -right-10 top-[9%] z-[1] ${fadeCls}`} style={fade(350)}>
+          <div data-float data-rot="-3" data-parallax="0.08" aria-hidden style={{ transform: "rotate(-3deg)" }} className="flex h-[230px] w-[340px] flex-col justify-between rounded-2xl bg-ink px-[26px] py-[22px]">
+            <span className="text-[15px] font-semibold text-white">Monthly growth report</span>
+            <div className="flex h-[120px] items-end gap-2.5">
+              {[28, 38, 46, 60, 74, 96].map((h, i) => (
+                <span
+                  key={h}
+                  className={`flex-1 origin-bottom rounded transition-transform duration-700 ease-out ${i > 3 ? "bg-brand" : "bg-[#3A3C42]"} ${started ? "scale-y-100" : "scale-y-0"}`}
+                  style={{ height: `${h}%`, transitionDelay: `${700 + i * 120}ms` }}
+                />
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Desktop canvas: its own area beside the text */}
-        <div aria-hidden className="relative hidden h-[clamp(480px,42vw,600px)] md:block">
-          {/* autopilot toggle */}
-          <div className={`absolute left-[2%] top-[4%] z-[6] ${fadeCls}`} style={fade(900)}>
-            <button
-              type="button"
-              tabIndex={-1}
-              aria-pressed={autopilot}
-              onClick={() => setAutopilot((v) => !v)}
-              className="flex items-center gap-3 rounded-[16px] bg-white px-4 py-3 shadow-[0_10px_30px_rgba(20,30,38,0.08)]"
-            >
-              <span className="text-[15px] font-medium">Autopilot</span>
-              <span className={`relative block h-7 w-[48px] rounded-full transition-colors duration-300 ${autopilot ? "bg-brand" : "bg-[#D5D9DE]"}`}>
-                <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-[left] duration-300 ${autopilot ? "left-[24px]" : "left-1"}`} />
+        {/* typing bubble, right */}
+        <div className={`absolute right-[9%] top-[35%] z-[6] ${fadeCls}`} style={fade(1200)}>
+          <div data-float data-parallax="0.04">
+            <Bubble><span className="inline-block min-w-[290px]" aria-live="off">{typed}<span className="typing-caret" /></span></Bubble>
+          </div>
+        </div>
+
+        {/* phone, bottom-right */}
+        <div className={`absolute -bottom-10 -right-[30px] z-[1] ${fadeCls}`} style={fade(500)}>
+          <div data-float data-rot="4" data-parallax="-0.1" aria-hidden style={{ transform: "rotate(4deg)" }} className="flex h-[340px] w-[190px] flex-col gap-2.5 rounded-[34px] border-[6px] border-ink bg-white px-3.5 pb-3.5 pt-[34px] text-xs">
+            <span className="self-start rounded-[12px_12px_12px_4px] bg-[#F1F1F1] px-2.5 py-2">Hi! Want to book a free demo?</span>
+            <span className="self-end rounded-[12px_12px_4px_12px] bg-ink px-2.5 py-2 text-white">Yes, tomorrow 11am</span>
+            <span className="self-start rounded-[12px_12px_12px_4px] bg-[#F1F1F1] px-2.5 py-2">Booked. See you then.</span>
+          </div>
+        </div>
+
+        {/* laptop, bottom-left */}
+        <div className={`absolute -left-[50px] bottom-[6%] z-[1] ${fadeCls}`} style={fade(650)}>
+          <div data-float data-rot="-5" data-parallax="-0.14" aria-hidden style={{ transform: "rotate(-5deg)" }} className="h-[210px] w-[330px] rounded-[14px] bg-ink p-3.5">
+            <div className="flex h-full w-full flex-col gap-2.5 rounded-md bg-[#F7F7F5] py-[18px] pl-16 pr-[18px]">
+              <span className="h-3.5 w-[70%] rounded-sm bg-ink" />
+              <span className="h-2 w-[90%] rounded-sm bg-[#DADADA]" />
+              <span className="h-2 w-[60%] rounded-sm bg-[#DADADA]" />
+              <span className="mt-1.5 h-[26px] w-[90px] rounded-full bg-brand" />
+            </div>
+          </div>
+        </div>
+
+        {/* wireframe, bottom-centre */}
+        <div className={`absolute -bottom-[30px] left-[24%] z-[1] ${fadeCls}`} style={fade(800)}>
+          <div data-float data-rot="3" data-parallax="-0.06" aria-hidden style={{ transform: "rotate(3deg)" }} className="h-[220px] w-[300px] overflow-hidden rounded-[14px] border border-[#E3E3E3] bg-white">
+            <div className={wireBar}><span className={wireDot} /><span className={wireDot} /><span className={wireDot} /></div>
+            <div className="flex flex-col gap-3 p-[18px]"><span className="h-2 w-[60%] rounded bg-[#EEE]" /><span className="h-2 w-[80%] rounded bg-[#EEE]" /><span className="h-[34px] rounded-lg border border-[#E3E3E3]" /></div>
+          </div>
+        </div>
+
+        {/* static bubble, bottom */}
+        <div className={`absolute bottom-[13%] left-1/2 z-[6] ${fadeCls}`} style={fade(1500)}>
+          <div data-float data-parallax="-0.03"><Bubble>Planned, built and run for you.</Bubble></div>
+        </div>
+
+        {/* tool tiles pop in */}
+        {[
+          { pos: "left-[30%] top-[12%]", node: <Image src="/icons/nextdotjs.svg" alt="" width={36} height={36} /> },
+          { pos: "right-[22%] top-[9%]", node: <Image src="/icons/figma.svg" alt="" width={34} height={34} /> },
+          { pos: "left-[17%] top-[44%]", node: <Image src="/icons/notion.svg" alt="" width={36} height={36} /> },
+          { pos: "bottom-[3%] left-[47%]", node: <Image src="/icons/googleads.svg" alt="" width={36} height={36} /> },
+          { pos: "bottom-[5%] right-[30%]", node: <><ChatIcon /><span className="text-[15px] font-semibold">ChatGPT</span></> },
+        ].map((t, i) => (
+          <div key={t.pos} aria-hidden className={`absolute z-[3] ${t.pos} ${popCls}`} style={fade(300 + i * 120)}>
+            <div data-float data-parallax={i % 2 ? "0.1" : "-0.08"}><Tile>{t.node}</Tile></div>
+          </div>
+        ))}
+
+        {/* wandering cursors */}
+        {CURSORS.map((c) => (
+          <div key={c.label} aria-hidden className="pointer-events-none absolute z-[7]" style={c.pos}>
+            <div data-cursor className="flex flex-col gap-0.5 opacity-0 transition-opacity duration-500 will-change-transform">
+              <svg width="18" height="18" viewBox="0 0 24 24" className="origin-top-left transition-transform duration-150">
+                <path d="M3 2l18 8-8 2.5L10 21z" fill={c.color} />
+              </svg>
+              <span className="ml-2.5 whitespace-nowrap rounded px-2 py-0.5 text-[15px] font-medium" style={{ background: c.color, color: c.dark ? "#141E26" : "#FFFFFF" }}>
+                {c.label}
               </span>
-            </button>
-          </div>
-
-          {/* growth report, top-right */}
-          <div className={`absolute right-0 top-[2%] z-[1] ${fadeCls}`} style={fade(350)}>
-            <div data-float data-rot="-3" data-parallax="0.06" style={{ transform: "rotate(-3deg)" }} className="flex h-[200px] w-[clamp(240px,22vw,300px)] flex-col justify-between rounded-2xl bg-ink px-6 py-5">
-              <span className="text-[15px] font-semibold text-white">Monthly enquiries</span>
-              <div className="flex h-[110px] items-end gap-2.5">
-                {[16, 26, 38, 54, 74, 100].map((h, i) => (
-                  <span
-                    key={h}
-                    className={`flex-1 origin-bottom rounded transition-transform duration-700 ease-out ${i > 3 ? "bg-brand" : "bg-[#3A3C42]"} ${started ? "scale-y-100" : "scale-y-0"}`}
-                    style={{ height: `${h}%`, transitionDelay: `${700 + i * 120}ms` }}
-                  />
-                ))}
-              </div>
             </div>
           </div>
-
-          {/* typing bubble with client results */}
-          <div className={`absolute left-0 top-[40%] z-[6] ${fadeCls}`} style={fade(1200)}>
-            <div data-float data-parallax="0.03">
-              <Bubble><span className="inline-block w-[clamp(220px,24vw,320px)]" aria-live="off">{typed}<span className="typing-caret" /></span></Bubble>
-            </div>
-          </div>
-
-          {/* laptop, bottom-left */}
-          <div className={`absolute bottom-[3%] left-[4%] z-[1] ${fadeCls}`} style={fade(650)}>
-            <div data-float data-rot="-4" data-parallax="-0.08" style={{ transform: "rotate(-4deg)" }} className="h-[170px] w-[clamp(220px,20vw,270px)] rounded-[14px] bg-ink p-3">
-              <div className="flex h-full w-full flex-col gap-2.5 rounded-md bg-[#F7F7F5] px-5 py-4">
-                <span className="h-3 w-[70%] rounded-sm bg-ink" />
-                <span className="h-2 w-[90%] rounded-sm bg-[#DADADA]" />
-                <span className="h-2 w-[60%] rounded-sm bg-[#DADADA]" />
-                <span className="mt-1.5 h-[24px] w-[90px] rounded-full bg-brand" />
-              </div>
-            </div>
-          </div>
-
-          {/* phone chat, bottom-right */}
-          <div className={`absolute -bottom-[2%] right-[2%] z-[2] ${fadeCls}`} style={fade(500)}>
-            <div data-float data-rot="4" data-parallax="-0.06" style={{ transform: "rotate(4deg)" }} className="flex h-[300px] w-[176px] flex-col gap-2.5 rounded-[32px] border-[6px] border-ink bg-white px-3 pb-3 pt-[30px] text-xs">
-              <span className="self-start rounded-[12px_12px_12px_4px] bg-[#F1F1F1] px-2.5 py-2">Hi! Want to book a free call?</span>
-              <span className="self-end rounded-[12px_12px_4px_12px] bg-ink px-2.5 py-2 text-white">Yes, tomorrow 11am</span>
-              <span className="self-start rounded-[12px_12px_12px_4px] bg-[#F1F1F1] px-2.5 py-2">Booked. See you then.</span>
-            </div>
-          </div>
-
-          {/* tool tiles pop in */}
-          {[
-            { pos: "left-[4%] top-[20%]", node: <Image src="/icons/nextdotjs.svg" alt="" width={32} height={32} /> },
-            { pos: "left-[22%] top-[22%]", node: <Image src="/icons/figma.svg" alt="" width={30} height={30} /> },
-            { pos: "right-[8%] top-[39%]", node: <Image src="/icons/googleads.svg" alt="" width={32} height={32} /> },
-          ].map((t, i) => (
-            <div key={t.pos} className={`absolute z-[3] ${t.pos} ${popCls}`} style={fade(300 + i * 120)}>
-              <div data-float data-parallax={i % 2 ? "0.08" : "-0.06"}><Tile>{t.node}</Tile></div>
-            </div>
-          ))}
-
-          {/* wandering cursors */}
-          {CURSORS.map((c) => (
-            <div key={c.label} className="pointer-events-none absolute z-[7]" style={c.pos}>
-              <div data-cursor className="flex flex-col gap-0.5 opacity-0 transition-opacity duration-500 will-change-transform">
-                <svg width="18" height="18" viewBox="0 0 24 24" className="origin-top-left transition-transform duration-150">
-                  <path d="M3 2l18 8-8 2.5L10 21z" fill={c.color} />
-                </svg>
-                <span className="ml-2.5 whitespace-nowrap rounded px-2 py-0.5 text-[14px] font-medium" style={{ background: c.color, color: c.dark ? "#141E26" : "#FFFFFF" }}>
-                  {c.label}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        ))}
       </div>
     </section>
   );
