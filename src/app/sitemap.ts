@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/contact`, lastModified: now, priority: 0.8 },
     ...services.map((s) => ({ url: `${site.url}/services/${s.slug}`, lastModified: now, priority: 0.9 })),
     { url: `${site.url}/work`, lastModified: now, priority: 0.8 },
+    { url: `${site.url}/real-estate-portfolio`, lastModified: now, priority: 0.8 },
     ...caseStudies.map((c) => ({ url: `${site.url}/work/${c.slug}`, lastModified: now, priority: 0.7 })),
     { url: `${site.url}/blog`, lastModified: now, priority: 0.7 },
     ...posts.map((p) => ({ url: `${site.url}/blog/${p.slug}`, lastModified: new Date(p.date), priority: 0.6 })),

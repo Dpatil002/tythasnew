@@ -10,6 +10,7 @@ import Reveal from "@/components/motion/Reveal";
 import LogoMarquee from "@/components/home/LogoMarquee";
 import ScrollWords from "@/components/home/ScrollWords";
 import FanDeck from "@/components/home/FanDeck";
+import PortfolioCard from "@/components/home/PortfolioCard";
 import CaseStudies from "@/components/home/CaseStudies";
 import Reviews from "@/components/home/Reviews";
 import BlogTeaser from "@/components/home/BlogTeaser";
@@ -38,6 +39,7 @@ export default function Home() {
       <HeroCanvas />
       <LogoMarquee />
       <CaseStudies />
+      <PortfolioCard />
       {/* Client quotes: shown automatically once 3+ real reviews are added in src/lib/home.ts */}
       <Reviews />
       <ScrollWords />
