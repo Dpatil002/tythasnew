@@ -8,6 +8,7 @@ const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 const field =
   "h-12 w-full rounded-xl border border-line-strong bg-white px-4 text-[15px] text-ink outline-none transition-colors placeholder:text-[#9AA0A6] focus:border-brand aria-[invalid=true]:border-[#D93025]";
 const BUDGETS = ["Under ₹30k", "₹30k to ₹1 lakh", "₹1 lakh+", "Not sure yet"];
+const CHANNELS = ["Meta ads", "Google Ads", "Both"];
 
 function Chips({ options, value, onPick, label }: { options: string[]; value: string; onPick: (v: string) => void; label: string }) {
   return (
@@ -32,6 +33,7 @@ export default function RealEstateEnquiry() {
   const [email, setEmail] = useState("");
   const [project, setProject] = useState("");
   const [budget, setBudget] = useState("");
+  const [channel, setChannel] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
   const [touched, setTouched] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -44,7 +46,7 @@ export default function RealEstateEnquiry() {
     setTouched(true);
     if (!canSend || status === "sending") return;
     setStatus("sending");
-    const services = ["Meta Ads (real estate)"];
+    const services = channel === "Google Ads" ? ["Google Ads (real estate)"] : channel === "Both" ? ["Meta Ads (real estate)", "Google Ads (real estate)"] : ["Meta Ads (real estate)"];
     const goal = "Get more leads or enquiries";
     const idea = project ? `Project and locality: ${project}` : "Real estate Meta ads enquiry";
     const api = fetch("/api/contact", {
@@ -55,7 +57,7 @@ export default function RealEstateEnquiry() {
     const netlify = fetch("/__forms.html", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ "form-name": "real-estate", website, name, email, phone, project, budget }).toString(),
+      body: new URLSearchParams({ "form-name": "real-estate", website, name, email, phone, project, budget, channel }).toString(),
     }).then((r) => r.ok).catch(() => false);
     const [apiOk, netlifyOk] = await Promise.all([api, netlify]);
     if (!apiOk && !netlifyOk) { setStatus("error"); return; }
@@ -103,6 +105,7 @@ export default function RealEstateEnquiry() {
           Project and locality
           <input id="re-project" placeholder="e.g. 2 and 3 BHK in Wakad, Pune" value={project} onChange={(e) => setProject(e.target.value)} className={field} />
         </label>
+        <Chips label="Interested in" options={CHANNELS} value={channel} onPick={setChannel} />
         <Chips label="Monthly ad budget" options={BUDGETS} value={budget} onPick={setBudget} />
         <label aria-hidden className="absolute -left-[9999px]" htmlFor="re-website">
           Website
